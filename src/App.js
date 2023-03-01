@@ -9,8 +9,8 @@ function App() {
     fetchApiPlanets,
     planets,
   } = useContext(PlanetsContex);
-  const columItems = ['population', 'orbital_period',
-    'diameter', 'rotation_period', 'surface_water'];
+  const [columItems, setColumItems] = useState(['population', 'orbital_period',
+    'diameter', 'rotation_period', 'surface_water']);
   const comparisonItems = ['maior que', 'menor que', 'igual a'];
   useEffect(() => {
     const dataPlanets = async () => {
@@ -52,6 +52,7 @@ function App() {
         comparisonFilter: filter.comparisonFilter,
         num: filter.num,
       }]);
+    setColumItems(columItems.filter((item) => item !== filter.columnFilter));
   };
 
   return (
@@ -110,6 +111,15 @@ function App() {
           Filtrar
         </button>
       </div>
+      {clickFiltered.map((fill) => (
+        <p key={ fill.columnFilter }>
+          {fill.columnFilter}
+          {' '}
+          {fill.comparisonFilter}
+          {' '}
+          {fill.num}
+        </p>
+      ))}
       <Table
         planets={ planets }
         search={ search }
