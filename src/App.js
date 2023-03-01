@@ -55,6 +55,17 @@ function App() {
     setColumItems(columItems.filter((item) => item !== filter.columnFilter));
   };
 
+  const excluirFiltro = ({ target }) => {
+    setClickFiltered(clickFiltered.filter((filtro) => target.id !== filtro.columnFilter));
+    setColumItems([...new Set([...columItems, target.id])]);
+  };
+
+  const excluirTodos = () => {
+    setClickFiltered([]);
+    setColumItems(['population', 'orbital_period',
+      'diameter', 'rotation_period', 'surface_water']);
+  };
+
   return (
     <>
       <div>
@@ -110,15 +121,39 @@ function App() {
         >
           Filtrar
         </button>
+        <button
+          type="button"
+          data-testid="button-remove-filters"
+          onClick={ excluirTodos }
+        >
+          Remover Filtros
+        </button>
       </div>
-      {clickFiltered.map((fill) => (
-        <p key={ fill.columnFilter }>
-          {fill.columnFilter}
+      {clickFiltered.map((fill, index) => (
+        <div
+          key={ index }
+          data-testid="filter"
+        >
+          <span>
+            {fill.columnFilter}
+            {' '}
+            {fill.comparisonFilter}
+            {' '}
+            {fill.num}
+            {' '}
+
+          </span>
           {' '}
-          {fill.comparisonFilter}
-          {' '}
-          {fill.num}
-        </p>
+          <button
+            type="button"
+            id={ fill.columnFilter }
+            onClick={ excluirFiltro }
+          >
+            {' '}
+            X
+          </button>
+
+        </div>
       ))}
       <Table
         planets={ planets }
